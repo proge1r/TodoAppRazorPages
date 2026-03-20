@@ -1,0 +1,33 @@
+﻿@page
+@model TodoApp.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<div class="container">
+    <section class="add-section">
+        <form method="post" asp-page-handler="Add">
+            <input asp-for="NewTodoTitle" placeholder="Enter new task..." required maxlength="100" />
+            <button type="submit" class="btn-primary">Add Task</button>
+        </form>
+    </section>
+
+    <ul class="todo-list">
+        @foreach (var item in Model.TodoItems)
+        {
+            <li class="todo-item @(item.IsCompleted ? "is-done" : "")">
+                <form method="post" asp-page-handler="Toggle" asp-route-id="@item.Id" class="status-form">
+                    <button type="submit" class="check-box">@(item.IsCompleted ? "✅" : "⬜")</button>
+                    <span class="title">@item.Title</span>
+                </form>
+
+                <div class="controls">
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn-edit">Edit</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" style="display:inline;">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </div>
+            </li>
+        }
+    </ul>
+</div>

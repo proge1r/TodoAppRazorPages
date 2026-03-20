@@ -1,0 +1,27 @@
+﻿@page "{id:int}"
+@model TodoApp.Web.Pages.EditModel
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container">
+    <h2>Edit Task</h2>
+    <form method="post" class="edit-form">
+        <input type="hidden" asp-for="TodoItem.Id" />
+        
+        <div class="field">
+            <label asp-for="TodoItem.Title">Task Title</label>
+            <input asp-for="TodoItem.Title" required />
+        </div>
+
+        <div class="field checkbox">
+            <input asp-for="TodoItem.IsCompleted" type="checkbox" />
+            <label asp-for="TodoItem.IsCompleted">Completed</label>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn-primary">Save Changes</button>
+            <a asp-page="./Index" class="btn-cancel">Cancel</a>
+        </div>
+    </form>
+</div>
